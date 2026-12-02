@@ -32,4 +32,4 @@ Az `fx.glsl` a fraktál shader forrása; már benne van az `ODISEEA.html` fájlb
 
 Képek: NASA/JPL-Caltech, az egyes képek megjelölése szerint (az alkalmazásból letölthető). Közzététel előtt ellenőrizd a forrásmegjelöléseket.
 
-A kód licence: MIT.
+A kód licence: Apache-2.0.

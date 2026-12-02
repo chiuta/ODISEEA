@@ -32,4 +32,4 @@ Abre `ODISEEA.html` en Chrome (recomendado), pulsa «Cargar las imágenes» o di
 
 Imágenes: NASA/JPL-Caltech, según el crédito de cada imagen (descargable desde la aplicación). Comprueba los créditos antes de publicar.
 
-Licencia del código: MIT.
+Licencia del código: Apache-2.0.
