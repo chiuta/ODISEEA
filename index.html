@@ -2,7 +2,7 @@
 <html lang="ro">
 <head>
 <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HCzt/jCBXELb/HdvTudfZ0FnTwUYxRlfhJyx03/+A8U=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-jbKWqIpQp2eTNtovl54tI1IB1HZOZSr5LNlCG4UBmP0=' 'sha256-MK/fnoJfjoiDlgjGrPwMi5UBT7Qh7daWp7KJ19BAs6M='; style-src 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src https:; worker-src blob:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <!--fff:kit:start v=1 modules=core,store,view,a11y,share-->
 <meta name="fff-app" content="odiseea">
 <meta name="fff-modules" content="core,store,view,a11y,share">
@@ -2519,6 +2519,17 @@ html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margi
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark"><meta name="theme-color" content="#05070f">
 <title>ODISEEA — Documentar Voyager 1 și 2 (2D / 3D SBS)</title>
+<meta name="description" content="ODISEEA: documentar de circa 4,5 minute despre Voyager 1 și 2, generat local în browser din imagini publice NASA/JPL, în 2D sau 3D SBS. Fără server, fără cont.">
+<link rel="canonical" href="https://odiseea.chiuta.ro/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ODISEEA — Documentar Voyager 1 și 2 (2D / 3D SBS)">
+<meta property="og:description" content="ODISEEA: documentar de circa 4,5 minute despre Voyager 1 și 2, generat local în browser din imagini publice NASA/JPL, în 2D sau 3D SBS. Fără server, fără cont.">
+<meta property="og:url" content="https://odiseea.chiuta.ro/">
+<meta property="og:site_name" content="ODISEEA">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ODISEEA","description":"ODISEEA: documentar de circa 4,5 minute despre Voyager 1 și 2, generat local în browser din imagini publice NASA/JPL, în 2D sau 3D SBS. Fără server, fără cont.","url":"https://odiseea.chiuta.ro/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":["ro","en","fr","it","es","pt","de","hu"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"license":"https://github.com/chiuta/ODISEEA/blob/main/LICENSE","author":{"@type":"Person","name":"Alexandru-Ionuț Chiuță","alternateName":"Alexio","url":"https://chiuta.ro/"}}</script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#07090f;color:#dfe6f2;font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
@@ -2581,7 +2592,7 @@ body.hc{background:#000;color:#fff}body.hc button,body.hc select,body.hc label.b
 #bX{position:absolute;top:8px;right:8px;z-index:100;display:none}
 #stage.fs #bX,#stage:fullscreen #bX{display:block}
 @media(max-width:560px){.th{width:46%}.th canvas{width:100%;height:auto;aspect-ratio:16/9}}
-</style>
+fieldset{min-width:0}select{max-width:100%}</style>
 </head>
 <body>
 <div id="prog" hidden><div class="pl"><span id="pLab"></span><b id="pPct"></b><span id="pEta"></span><button id="stop" hidden data-i="bStop">■ Oprește încărcarea</button></div><progress id="pBar" max="1000" value="0"></progress></div>
