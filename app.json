@@ -1,8 +1,83 @@
 {
-  "name": "odiseea",
+  "schema": 1,
   "slug": "odiseea",
+  "name": "ODISEEA — Documentar Voyager 1 și 2 (2D / 3D SBS)",
   "version": "1.1",
   "updated": "2026-11-22",
-  "repository": "https://github.com/chiuta/odiseea",
-  "url": "https://odiseea.chiuta.ro/"
+  "description": "ODISEEA: documentar de circa 4,5 minute despre Voyager 1 și 2, generat local în browser din imagini publice NASA/JPL, în 2D sau 3D SBS. Fără server, fără cont.",
+  "egress": [
+    {
+      "host": "https:(orice gazdă)",
+      "via": [
+        "csp:connect-src",
+        "csp:img-src",
+        "csp:media-src"
+      ]
+    }
+  ],
+  "permissions": [
+    "speechSynthesis",
+    "indexedDB",
+    "localStorage",
+    "WebGL"
+  ],
+  "storageKeys": [
+    "odiseea_lang",
+    "odiseea_nofx"
+  ],
+  "sizeBytes": 402812,
+  "sha256": "46b6f3812988cb0a977b480c76cbd3dca12cfd20701d39f9e0309414416092ba",
+  "csp": {
+    "present": true,
+    "directives": {
+      "default-src": "'none'",
+      "script-src": "sha256×4",
+      "style-src": "'unsafe-inline'",
+      "img-src": "'self' data: blob: https:",
+      "media-src": "'self' blob: https:",
+      "connect-src": "https:",
+      "worker-src": "blob:",
+      "base-uri": "'none'",
+      "form-action": "'none'",
+      "upgrade-insecure-requests": "''"
+    },
+    "scriptInline": "hash",
+    "connect": "https:"
+  },
+  "features": {
+    "export": true,
+    "import": true,
+    "i18n": [
+      "ro",
+      "en",
+      "fr",
+      "it",
+      "es",
+      "pt",
+      "hu",
+      "de"
+    ],
+    "pwa": {
+      "manifest": false,
+      "serviceWorker": false
+    },
+    "modules": [
+      "core",
+      "store",
+      "view",
+      "a11y",
+      "share"
+    ]
+  },
+  "kit": {
+    "version": "1.8.3",
+    "modules": [
+      "core",
+      "store",
+      "view",
+      "a11y",
+      "share"
+    ]
+  },
+  "selfSerializing": false
 }
