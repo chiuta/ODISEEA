@@ -32,4 +32,4 @@ Dokumentation von etwa 4,5 Minuten über **Voyager 1 und 2**, in einer einzigen 
 
 Bilder: NASA/JPL-Caltech, gemäß dem Nachweis jedes Bildes (aus der App herunterladbar). Prüfe die Nachweise vor der Veröffentlichung.
 
-Code-Lizenz: MIT.
+Code-Lizenz: Apache-2.0.
