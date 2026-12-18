@@ -2519,6 +2519,7 @@ html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margi
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark"><meta name="theme-color" content="#05070f">
 <title>ODISEEA — Documentar Voyager 1 și 2 (2D / 3D SBS)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23101a33%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274%27 fill=%27%23f5c542%27/%3E%3C/svg%3E">
 <meta name="description" content="ODISEEA: documentar de circa 4,5 minute despre Voyager 1 și 2, generat local în browser din imagini publice NASA/JPL, în 2D sau 3D SBS. Fără server, fără cont.">
 <link rel="canonical" href="https://odiseea.chiuta.ro/">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -2581,8 +2582,8 @@ body.hc{background:#000;color:#fff}body.hc button,body.hc select,body.hc label.b
 #status{font-size:13px;color:#9fb3d9;min-height:1.4em;white-space:pre-wrap}
 .sc{display:grid;grid-template-columns:132px 1fr;gap:10px;border-top:1px solid #1b2542;padding:10px 0}
 .sc{grid-template-columns:1fr}.ths{display:flex;gap:8px;flex-wrap:wrap}.th{margin:0;width:150px;cursor:pointer}.th canvas{width:150px;height:84px;background:#111;border-radius:6px;display:block}.th.vd canvas{outline:2px solid #fa4}.th figcaption{font-size:10px;color:#8da0c8;margin-top:2px;line-height:1.25;max-height:2.5em;overflow:hidden}
-.sc h3{margin:0;font-size:14px}
-.sc h3 span{color:#7f93bd;font-weight:400;font-size:12px}
+.sc h2{margin:0;font-size:14px}
+.sc h2 span{color:#7f93bd;font-weight:400;font-size:12px}
 .sc textarea{width:100%;min-height:64px;background:#0d1426;color:#dfe6f2;border:1px solid #223055;border-radius:6px;padding:6px;font:13px/1.4 inherit}
 .sc .b{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .sc .b button,.sc .b label{padding:5px 9px;font-size:12px}
@@ -2608,13 +2609,13 @@ fieldset{min-width:0}select{max-width:100%}</style>
 <button class="pri" id="bPlay" data-i="play">▶ Redă</button>
 <button id="bPause" data-i="pause">⏸ Pauză</button>
 <button id="bRestart">⏮</button>
-<input type="range" id="seek" min="0" max="1000" value="0">
+<input type="range" id="seek" min="0" max="1000" value="0" aria-labelledby="tl">
 <span id="tl">0:00 / 0:00</span>
 </div>
 
-<fieldset><legend data-i="fmtLeg">Format</legend>
+<fieldset><legend id="fmtLegT" data-i="fmtLeg">Format</legend>
 <div class="row">
-<select id="mode">
+<select id="mode" aria-labelledby="fmtLegT">
 <option value="2d" selected data-i="m2d">2D normal · 1920×1080</option>
 <option value="phone" data-i="mphone">3D pe telefon în ochelari (ecran plin, proporții corecte)</option>
 <option value="half" data-i="mhalf">3D SBS jumătate · 1920×1080 (fișier comprimat lateral)</option>
@@ -3979,15 +3980,15 @@ function newLocalSlot(sc){const sl={q:null,cands:[],ci:0,bmp:null,src:"local",cr
 function drawList(){
  const L=$("#list");if(!L.dataset.init){L.dataset.init=1;L.innerHTML="";SCN.forEach((sc,i)=>{
   const d=document.createElement("div");d.className="sc";d.id="sc"+i;
-  d.innerHTML='<h3></h3><div class="ths"></div><div><textarea></textarea><div class="b"></div></div>';L.appendChild(d);
-  const ta=d.querySelector("textarea");ta.value=sc.text;ta.disabled=!!sc.credits;ta.onchange=()=>{sc.text=ta.value;sc.tx[LANG]=ta.value;sc.ch=null;buildTL();ovVer++;saveSoon();};
+  d.innerHTML='<h2 id="sch'+i+'"></h2><div class="ths"></div><div><textarea></textarea><div class="b"></div></div>';L.appendChild(d);
+  const ta=d.querySelector("textarea");ta.setAttribute("aria-labelledby","sch"+i);ta.value=sc.text;ta.disabled=!!sc.credits;ta.onchange=()=>{sc.text=ta.value;sc.tx[LANG]=ta.value;sc.ch=null;buildTL();ovVer++;saveSoon();};
   const b=d.querySelector(".b");
   sc.slots.forEach((sl,j)=>{if(!sl.q)return;const nb=document.createElement("button");nb.textContent=t("another")+(sc.slots.length>1?" "+(j+1):"");nb.onclick=async()=>{nb.disabled=true;const cur=sl.cands&&sl.cands[sl.ci];if(cur&&sc.used){sc.used.delete(cur.id);sc.used.delete(tk(cur));}await loadSlot(sc,sl,sl.ci+1);nb.disabled=false;drawList();render(seekT);};b.appendChild(nb);
    const lb=document.createElement("label");lb.className="btn";lb.innerHTML=t("yours")+(sc.slots.length>1?" "+(j+1):"")+'<input type="file" accept="image/*,video/*" hidden>';
    lb.querySelector("input").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{await addLocalMedia(sc,sl,f);}catch(err){log(t("vidBad",f.name));}buildTL();drawList();render(seekT);};b.appendChild(lb);});
   if(!sc.credits){const ab=document.createElement("label");ab.className="btn";ab.innerHTML=t("addMedia")+'<input type="file" accept="image/*,video/*" multiple hidden>';
    ab.querySelector("input").onchange=async e=>{for(const f of e.target.files){const nl=newLocalSlot(sc);try{if(!(await addLocalMedia(sc,nl,f)))sc.slots.pop();}catch(err){sc.slots.pop();log(t("vidBad",f.name));}}buildTL();ovVer++;L.dataset.init="";drawList();render(seekT);};b.appendChild(ab);}});}
- SCN.forEach((sc,i)=>{const d=$("#sc"+i);d.querySelector("h3").innerHTML=(i+1)+". "+sc.label+" <span>· "+sc.slots.map(s=>srcName(s.src)).join(", ")+" · "+fmt(sc.D||sc.dur)+"</span>";
+ SCN.forEach((sc,i)=>{const d=$("#sc"+i);d.querySelector("h2").innerHTML=(i+1)+". "+sc.label+" <span>· "+sc.slots.map(s=>srcName(s.src)).join(", ")+" · "+fmt(sc.D||sc.dur)+"</span>";
   const box=d.querySelector(".ths");box.innerHTML="";
   sc.slots.forEach((sl,j)=>{const f=document.createElement("figure");f.className="th";const c=document.createElement("canvas");c.width=240;c.height=135;const x=c.getContext("2d");x.fillStyle="#111";x.fillRect(0,0,240,135);
    if(sl.bmp){const w=sl.bmp.width,h=sl.bmp.height,a=w/h,oa=16/9;let sw=w,sh=h;if(a>oa)sw=h*oa;else sh=w/oa;x.drawImage(sl.bmp,(w-sw)/2,(h-sh)/2,sw,sh,0,0,240,135);}

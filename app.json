@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "slug": "odiseea",
+  "slug": "ODISEEA",
   "name": "ODISEEA — Documentar Voyager 1 și 2 (2D / 3D SBS)",
   "version": "1.1",
   "updated": "2026-11-22",
@@ -25,8 +25,8 @@
     "odiseea_lang",
     "odiseea_nofx"
   ],
-  "sizeBytes": 444951,
-  "sha256": "fbea3bda767f0451ba48773a1f59447c79ede8d35ab4676ae87106b5743dff0c",
+  "sizeBytes": 446940,
+  "sha256": "16d6c831bf6edd039c3df5269e4248519a4321773e3490cea0123e780ad3707c",
   "csp": {
     "present": true,
     "directives": {
@@ -84,9 +84,9 @@
   "selfSerializing": false,
   "quality": {
     "scores": {
-      "perf": 55,
-      "a11y": 89,
-      "bp": 96,
+      "perf": 50,
+      "a11y": 100,
+      "bp": 100,
       "seo": 92
     },
     "date": "2026-12-18",
